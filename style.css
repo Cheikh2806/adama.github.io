@@ -1,0 +1,279 @@
+/* style.css optimisé */
+:root {
+    --primary-color: #0a192f;
+    --secondary-color: #112240;
+    --accent-color: #64ffda;
+    --accent2-color: #ff6b6b;
+    --highlight-color: #f8f8f8;
+    --white: #fff;
+    --shadow: 0 8px 32px 0 rgba(10,25,47,0.10);
+    --shadow-hover: 0 16px 40px 0 rgba(100,255,218,0.13);
+    --border-radius: 20px;
+    --font-family: 'Montserrat', 'Poppins', sans-serif;
+    --transition: all 0.38s cubic-bezier(.4,2,.6,1);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    font-family: var(--font-family);
+    color: var(--highlight-color);
+    line-height: 1.6;
+    background: url('images/arriere.jpg');
+    background-size: cover; background-attachment: fixed; background-position: center;
+    animation: fadeIn 1s ease-in-out;
+}
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+h1, h2, h3 { font-weight: 700; margin-bottom: 0.5rem; text-shadow: 2px 2px 4px rgba(0,0,0,0.8); }
+h1 { font-size: 2.5rem; animation: slideInLeft 0.8s ease-out; }
+h2 {
+    font-size: 2.5rem; color: var(--primary-color);
+    position: relative; display: inline-block;
+}
+h2::after {
+    content: ''; position: absolute; bottom: -5px; left: 0;
+    width: 50px; height: 3px; background: var(--accent-color);
+    transition: width 0.3s ease;
+}
+h2:hover::after { width: 100%; }
+h3 { font-size: 2rem; }
+p {
+    margin-bottom: 1rem; animation: fadeInUp 0.8s ease-out;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
+}
+@keyframes slideInLeft {
+    from { transform: translateX(-50px); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+@keyframes fadeInUp {
+    from { transform: translateY(20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+.navbar {
+    display: flex; justify-content: space-between; align-items: center;
+    background: rgba(10,25,47,0.35);
+    color: var(--white); padding: 1rem 2rem; position: sticky; top: 0; z-index: 100;
+    box-shadow: var(--shadow); transition: all 0.3s ease;
+}
+.navbar.scrolled { background: rgba(17,34,64,0.35); padding: 0.5rem 2rem; box-shadow: 0 2px 10px rgba(0,0,0,0.3); }
+.logo { font-size: 1.8rem; font-weight: 700; animation: pulse 2s infinite; }
+@keyframes pulse {
+    0% { transform: scale(1); } 50% { transform: scale(1.05); } 100% { transform: scale(1); }
+}
+.logo span { color: var(--accent2-color); letter-spacing: 2px; text-shadow: 0 2px 12px var(--accent-color); }
+.nav-links { display: flex; list-style: none; }
+.nav-links li a {
+    color: var(--accent-color); font-weight: 700; letter-spacing: 1.5px;
+    text-shadow: 0 1px 6px var(--primary-color);
+}
+.nav-links li a.active, .nav-links li a:hover {
+    background: var(--accent2-color); color: var(--primary-color);
+    border-radius: var(--border-radius); box-shadow: 0 2px 16px var(--accent2-color);
+}
+.burger { display: none; font-size: 1.5rem; cursor: pointer; transition: transform 0.2s; }
+.burger:hover { transform: rotate(90deg) scale(1.1); color: var(--accent-color); }
+.container { max-width: 1200px; margin: 2rem auto; padding: 0 1rem; animation: fadeIn 1s ease-in-out; }
+.btn {
+    display: inline-block; background: var(--accent-color); color: var(--primary-color);
+    padding: 0.75rem 1.5rem; border-radius: var(--border-radius); text-decoration: none;
+    font-weight: 800; border: none; font-size: 1.15rem; letter-spacing: 1.5px;
+    box-shadow: 0 4px 18px var(--accent-color); text-transform: uppercase;
+    transition: var(--transition); position: relative; overflow: hidden; z-index: 1;
+}
+.btn:hover {
+    background: var(--accent2-color); transform: scale(1.10) rotate(-2deg);
+    box-shadow: 0 10px 40px var(--accent2-color);
+}
+.btn:active { transform: translateY(0); }
+.card-container {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem; margin-top: 2rem;
+}
+.card, .celebrity-card {
+    background: rgba(255,255,255,0.08); border-radius: var(--border-radius);
+    overflow: hidden; box-shadow: var(--shadow); border: 2px solid var(--accent-color);
+    backdrop-filter: blur(10px); transition: var(--transition);
+    animation: cardAppear 0.8s ease-out forwards; opacity: 0;
+    display: flex; flex-direction: column; align-items: center;
+}
+@keyframes cardAppear {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.card:hover, .celebrity-card:hover {
+    transform: scale(1.05) rotate(1deg); box-shadow: var(--shadow-hover);
+    border-color: var(--highlight-color);
+}
+.card-content h3, .celebrity-card h3 {
+    color: var(--accent-color); font-weight: 800;
+    letter-spacing: 1.2px; text-shadow: 0 2px 8px var(--accent2-color);
+}
+.card img, .competition-item img, .gallery-container img {
+    width: 100%; height: 250px; object-fit: cover; display: block;
+    border-radius: var(--border-radius) var(--border-radius) 0 0;
+    border-bottom: 3px solid var(--accent-color);
+    filter: drop-shadow(0 2px 12px var(--accent-color)) grayscale(8%) contrast(1.12) brightness(1.12);
+    transition: all 0.4s; box-shadow: 0 6px 32px 0 rgba(100,255,218,0.13);
+    background: linear-gradient(120deg, rgba(100,255,218,0.13) 0%, rgba(255,107,107,0.13) 100%);
+}
+.card img:hover, .competition-item img:hover, .gallery-container img:hover {
+    filter: drop-shadow(0 12px 48px var(--accent2-color)) grayscale(0%) contrast(1.18) brightness(1.15) saturate(1.25);
+    transform: scale(1.10) rotate(-2deg); box-shadow: 0 18px 64px 0 var(--accent2-color); z-index: 2;
+}
+.hero {
+    height: 60vh; display: flex; align-items: center; justify-content: center;
+    text-align: center; color: var(--white); animation: zoomIn 1.2s ease;
+}
+.hero-content {
+    background: rgba(255,255,255,0.07); padding: 2rem; border-radius: var(--border-radius);
+    backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.2);
+}
+@keyframes zoomIn { from { transform: scale(1.1); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.hero-content h1 {
+    font-size: 3.5rem; margin-bottom: 1rem; text-shadow: 2px 2px 5px #000;
+    animation: slideInDown 0.8s ease-out;
+}
+@keyframes slideInDown {
+    from { transform: translateY(-50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+.hero-content p {
+    font-size: 1.3rem; margin-bottom: 2rem;
+    animation: slideInUp 0.8s ease-out 0.2s both;
+}
+@keyframes slideInUp {
+    from { transform: translateY(50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+.intro {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: center;
+}
+.intro-text, .competition-item, .timeline-section, .gallery-container {
+    background: rgba(255,255,255,0.06); padding: 2rem; border-radius: var(--border-radius);
+    box-shadow: var(--shadow); transition: var(--transition); color: white;
+    backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.2);
+}
+.intro-text:hover, .competition-item:hover, .timeline-section:hover {
+    transform: translateY(-5px); box-shadow: var(--shadow-hover);
+}
+.intro-video {
+    position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;
+    border-radius: var(--border-radius); box-shadow: var(--shadow); transition: var(--transition);
+}
+.intro-video:hover { transform: scale(1.02); box-shadow: var(--shadow-hover); }
+.intro-video iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+.celebrities-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem;
+}
+.celebrity-card { text-align: center; padding: 1.5rem 1rem; }
+.celebrity-card:nth-child(2) { animation-delay: 0.1s; }
+.celebrity-card:nth-child(3) { animation-delay: 0.2s; }
+.celebrity-card:nth-child(4) { animation-delay: 0.3s; }
+.celebrity-card:nth-child(5) { animation-delay: 0.4s; }
+.celebrity-card:nth-child(6) { animation-delay: 0.5s; }
+.celebrity-card img {
+    width: 200px; height: 200px; border-radius: 50%; object-fit: cover;
+    margin-bottom: 1rem; border: 3px solid var(--accent-color); transition: transform 0.3s;
+}
+.celebrity-card:hover img { transform: scale(1.05); }
+.celebrity-card h3 { color: white; transition: color 0.3s; margin-bottom: 0.5rem; }
+.celebrity-card:hover h3 { color: var(--accent-color); }
+.celebrity-card p { font-size: 0.95rem; color: white; }
+.competition-item {
+    display: flex; flex-direction: column; overflow: hidden;
+    margin-bottom: 2rem; animation: slideInRight 0.8s ease-out;
+}
+@keyframes slideInRight {
+    from { transform: translateX(50px); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+.competition-item:hover { transform: translateX(10px); }
+.competition-item img { width: 100%; height: 250px; flex-shrink: 0; }
+@media (min-width: 768px) {
+    .competition-item { flex-direction: row; }
+    .competition-item img { width: 300px; height: auto; max-height: 200px; }
+}
+.competition-info { padding: 1.5rem; flex: 1; color: white; }
+.competition-info h3 { color: white; transition: color 0.3s; }
+.competition-item:hover .competition-info h3 { color: var(--accent-color); }
+footer {
+    background: linear-gradient(90deg, var(--secondary-color) 60%, var(--primary-color) 100%);
+    color: var(--accent-color); margin-top: 3rem; animation: fadeIn 1.5s ease;
+}
+.footer-content {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem; padding: 2rem; max-width: 1200px; margin: 0 auto;
+}
+.footer-section h3 { color: var(--accent-color); margin-bottom: 1rem; font-size: 1.2rem; }
+.footer-section p { margin-bottom: 0.5rem; line-height: 1.6; }
+.footer-section ul { list-style: none; padding: 0; }
+.footer-section ul li { margin-bottom: 0.5rem; }
+.footer-section ul li a { color: var(--white); text-decoration: none; transition: color 0.3s; }
+.footer-section ul li a:hover { color: var(--accent-color); }
+.social-links { display: flex; gap: 1rem; margin-top: 1rem; }
+.social-links a { color: var(--accent-color); transition: all 0.3s; }
+.social-links a:hover { color: var(--accent2-color); transform: scale(1.25) rotate(-8deg); }
+.footer-bottom {
+    background: var(--secondary-color); text-align: center;
+    padding: 1rem; border-top: 1px solid var(--highlight-color);
+}
+.footer-bottom a { color: var(--accent-color); text-decoration: none; transition: color 0.3s; }
+.footer-bottom a:hover { color: #e67e22; text-decoration: underline; }
+@media (max-width: 768px) {
+    .nav-links {
+        display: none; flex-direction: column; width: 100%;
+        background: var(--primary-color); position: absolute; top: 70px; left: 0;
+        padding: 1rem; animation: slideDown 0.3s ease;
+    }
+    @keyframes slideDown {
+        from { opacity: 0; transform: translateY(-10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    .burger { display: block; }
+    .hero-content h1 { font-size: 2.5rem; }
+    .intro { grid-template-columns: 1fr; }
+    h1 { font-size: 2rem; }
+    .celebrity-card img { width: 120px; height: 120px; }
+}
+.timeline-section {
+    margin: 4rem 0 2rem; padding: 2rem 0; text-align: center;
+}
+.timeline-section h2 { text-align: center; margin-bottom: 2rem; color: var(--primary-color); }
+.timeline {
+    position: relative; max-width: 900px; margin: 0 auto; padding-left: 20px;
+}
+.timeline::before {
+    content: ''; position: absolute; left: 20px; top: 0; bottom: 0;
+    width: 4px; background: var(--accent-color); border-radius: 2px;
+}
+.timeline-item {
+    position: relative; margin-bottom: 2.5rem; padding-left: 50px; animation: fadeInUp 0.8s;
+}
+.timeline-date {
+    position: absolute; left: -5px; top: 0; background: var(--accent-color);
+    color: var(--white); padding: 0.3rem 1rem; border-radius: 20px; font-weight: bold;
+    font-size: 1.1rem; box-shadow: 0 2px 8px rgba(0,0,0,0.1); transition: background 0.3s; z-index: 2;
+}
+.timeline-item:hover .timeline-date { background: #e67e22; }
+.timeline-content {
+    background: rgba(0,0,0,0.15); color: var(--white); padding: 1rem 1.5rem;
+    border-radius: var(--border-radius); box-shadow: var(--shadow); transition: background 0.3s;
+    font-size: 1.1rem;
+}
+.timeline-item:hover .timeline-content {
+    background: rgba(243,156,18,0.15); color: var(--accent-color);
+}
+@media (max-width: 600px) {
+    .timeline { padding-left: 10px; }
+    .timeline-item { padding-left: 30px; }
+    .timeline-date { font-size: 0.95rem; padding: 0.2rem 0.7rem; }
+    .timeline-content { font-size: 1rem; padding: 0.7rem 1rem; }
+}
+.gallery-container {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1.5rem; margin: 2rem 0; padding: 1rem; justify-items: center;
+}
+.gallery-container img {
+    width: 170px; height: 170px; border-radius: 18px;
+    box-shadow: 0 4px 18px var(--accent-color); border: 2px solid var(--accent2-color);
+    background: var(--white);
+}
+.gallery-container img:hover { border-color: var(--accent-color); }
